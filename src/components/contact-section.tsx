@@ -17,6 +17,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Mail, Phone, MapPin } from 'lucide-react';
 import React from 'react';
+import { submitContactForm, type ContactFormSchema } from '@/app/actions/submit-contact-form';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -29,14 +30,6 @@ const formSchema = z.object({
     message: 'Message must be at least 10 characters.',
   }),
 });
-
-async function submitContactForm(data: z.infer<typeof formSchema>): Promise<{ success: boolean; message: string }> {
-  'use server';
-  console.log('Received contact form submission:', data);
-  // Here you would typically handle the form submission, e.g., send an email or save to a database.
-  // For this example, we'll just simulate a success response.
-  return new Promise(resolve => setTimeout(() => resolve({ success: true, message: 'Your message has been sent successfully!' }), 1000));
-}
 
 function ContactForm() {
   const { toast } = useToast();

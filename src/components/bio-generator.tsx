@@ -23,7 +23,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { useState } from 'react';
-import { generateBioSuggestions, type GenerateBioSuggestionsInput } from '@/ai/flows/generate-bio-suggestions';
+import { type GenerateBioSuggestionsInput } from '@/ai/flows/generate-bio-suggestions';
+import { getBioSuggestions } from '@/app/actions/generate-bio-suggestions';
 import { Loader2, Sparkles, Copy } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -39,17 +40,6 @@ const formSchema = z.object({
     message: 'Please provide some keywords.',
   }),
 });
-
-async function getBioSuggestions(input: GenerateBioSuggestionsInput): Promise<{ success: boolean; suggestions?: string[]; message?: string }> {
-    'use server';
-    try {
-        const result = await generateBioSuggestions(input);
-        return { success: true, suggestions: result.suggestions };
-    } catch (error) {
-        console.error('Error generating bio suggestions:', error);
-        return { success: false, message: "Failed to generate suggestions. Please try again." };
-    }
-}
 
 
 export function BioGenerator() {
